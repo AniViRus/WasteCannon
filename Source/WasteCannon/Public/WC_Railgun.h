@@ -157,6 +157,8 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Waste Cannon|Aim")
 	FVector2D IdleAimDirection = FVector2D(0.f, 45.f);
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Waste Cannon|Aim")
+	float precisionThreshold = .001f;
 
 	UPROPERTY(BlueprintReadOnly, SaveGame, Category = "Waste Cannon")
 	float StateTime = 0.f;

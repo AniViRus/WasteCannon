@@ -141,8 +141,8 @@ void AWC_Railgun::Railgun_TickAim(float dt)
 	this->towerMovement.current = FMath::FInterpConstantTo(this->towerMovement.current, this->towerMovement.target, dt, this->RotationSpeed);
 	this->barrelMovement.current = FMath::FInterpConstantTo(this->barrelMovement.current, this->barrelMovement.target, dt, this->RotationSpeed);
 
-	if (FMath::IsNearlyEqual(towerMovement.current, towerMovement.target, 0.01f) &&
-		FMath::IsNearlyEqual(barrelMovement.current, barrelMovement.target, 0.01f))
+	if (FMath::IsNearlyEqual(towerMovement.current, towerMovement.target, precisionThreshold) &&
+		FMath::IsNearlyEqual(barrelMovement.current, barrelMovement.target, precisionThreshold))
 	{
 		if (isMoving)
 		{
