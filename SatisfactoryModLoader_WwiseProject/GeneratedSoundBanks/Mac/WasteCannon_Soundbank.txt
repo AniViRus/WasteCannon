@@ -1,0 +1,25 @@
+Event	ID	Name			Wwise Object Path	Notes
+	694299461	Play_WC_Moving			\Default Work Unit\WasteCannon\Play_WC_Moving	
+	1777017995	Stop_WC_Charged			\Default Work Unit\WasteCannon\Stop_WC_Charged	
+	2365675019	Stop_WC_Moving			\Default Work Unit\WasteCannon\Stop_WC_Moving	
+	2387133734	Play_WC_Shooting_Flat			\Default Work Unit\WasteCannon\Play_WC_Shooting_Flat	
+	2550430828	Play_WC_Reload			\Default Work Unit\WasteCannon\Play_WC_Reload	
+	3376321514	Play_WC_Shooting_EchoImpact			\Default Work Unit\WasteCannon\Play_WC_Shooting_EchoImpact	
+	3705908211	Resume_WC_Reload			\Default Work Unit\WasteCannon\Resume_WC_Reload	
+	3753361994	Pause_WC_Reload			\Default Work Unit\WasteCannon\Pause_WC_Reload	
+	4281755005	Play_WC_Charged			\Default Work Unit\WasteCannon\Play_WC_Charged	
+
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	3019447206	RTPC_WasteCannon_Volume_Factory			\Default Work Unit\WasteCannon\RTPC_WasteCannon_Volume_Factory	
+
+Audio Bus	ID	Name			Wwise Object Path	Notes
+	1649928128	WasteCannon_Volume_Factory			\Default Work Unit\Master Audio Bus\WasteCannon\WasteCannon_Volume_Factory	
+	3803692087	Master Audio Bus			\Default Work Unit\Master Audio Bus	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	45291664	WC_Moving	D:\SatisfactoryModding\SatisfactoryModLoader\SatisfactoryModLoader_WwiseProject\.cache\Mac\SFX\WC_Moving_FBC78EF0.wem		\Actor-Mixer Hierarchy\Default Work Unit\WasteCannon\WC_Moving		990412
+	298123852	WC_Shooting_EchoImpact	D:\SatisfactoryModding\SatisfactoryModLoader\SatisfactoryModLoader_WwiseProject\.cache\Mac\SFX\WC_Shooting_EchoImpact_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\WasteCannon\WC_Shooting_EchoImpact		729304
+	328699641	WC_Reload	D:\SatisfactoryModding\SatisfactoryModLoader\SatisfactoryModLoader_WwiseProject\.cache\Mac\SFX\WC_Reload_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\WasteCannon\WC_Reload		1587744
+	768930073	WC_Charged	D:\SatisfactoryModding\SatisfactoryModLoader\SatisfactoryModLoader_WwiseProject\.cache\Mac\SFX\WC_Charged_FBC78EF0.wem		\Actor-Mixer Hierarchy\Default Work Unit\WasteCannon\WC_Charged		5380292
+	927162614	WC_Shooting_Flat	D:\SatisfactoryModding\SatisfactoryModLoader\SatisfactoryModLoader_WwiseProject\.cache\Mac\SFX\WC_Shooting_Flat_818F3B66.wem		\Actor-Mixer Hierarchy\Default Work Unit\WasteCannon\WC_Shooting_Flat		851312
+
