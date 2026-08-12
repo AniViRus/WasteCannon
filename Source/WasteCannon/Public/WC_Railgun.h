@@ -3,7 +3,7 @@
 #include "Buildables/FGBuildableFactory.h"
 #include "FGInventoryComponent.h"
 #include "FGFactoryConnectionComponent.h"
-#include "FGItemDescriptor.h"
+#include "Resources/FGItemDescriptor.h"
 #include "WC_Railgun.generated.h"
 
 USTRUCT(BlueprintType)
@@ -84,7 +84,7 @@ public:
 	void OnStopMoving();
 
 	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-	void OnAimChanged();
+	void OnLoading();
 
 	UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
 	void ReadyForShoot();
@@ -92,9 +92,6 @@ public:
 	// Fires at the exact moment a shot is committed in C++ Shoot().
 	UFUNCTION(BlueprintImplementableEvent, Category = "Waste Cannon")
 	void OnShoot(const FTransform& ShotTransform);
-
-	UFUNCTION(BlueprintImplementableEvent, Category = "Waste Cannon")
-	void OnShotTriggered(const FTransform& ShotTransform);
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "Waste Cannon")
 	void netSig_Shooted(const FVector& Location);
@@ -167,6 +164,6 @@ protected:
 	UFUNCTION()
 	void RemoveAllWasteItems();
 	UPROPERTY(BlueprintReadOnly, SaveGame)
-	bool isMoving;
+	bool isMoving = true;
 };
 

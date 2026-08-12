@@ -2,10 +2,10 @@
 	"FileVersion": 3,
 	"Version": 1,
 	"VersionName": "1.0.0",
-	"FriendlyName": "WasteCannon",
+	"FriendlyName": "Waste Cannon",
 	"Description": "",
 	"Category": "Modding",
-	"CreatedBy": "SirDigby",
+	"CreatedBy": "SirDigby, AniViRus Productions",
 	"CreatedByURL": "",
 	"DocsURL": "",
 	"MarketplaceURL": "",
@@ -18,11 +18,11 @@
 		{
 			"Name": "SML",
 			"Enabled": true,
-			"SemVersion": "^3.11.3"
+			"SemVersion": "^3.12.0"
 		}
 	],
 	"SemVersion": "1.0.0",
-	"GameVersion": ">=416835",
+	"GameVersion": ">=491125",
 	"Modules": [
 		{
 			"Name": "WasteCannon",

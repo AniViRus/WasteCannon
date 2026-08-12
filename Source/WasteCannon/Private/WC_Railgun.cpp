@@ -1,7 +1,7 @@
 #include "WC_Railgun.h"
 #include "TimerManager.h"
-#include <Logging/StructuredLog.h>
-#include <Async.h>
+#include "Logging/StructuredLog.h"
+#include "Async/Async.h"
 
 DEFINE_LOG_CATEGORY(WasteCannon_Log);
 #pragma optimize("", off)
@@ -158,6 +158,7 @@ void AWC_Railgun::Railgun_TickAim(float dt)
 	else if (animationState == ERailgunState::AIMING && aimForShoot) 
 	{
 		isMoving = true;
+		OnStartMoving();
 	}
 }
 
@@ -169,12 +170,17 @@ void AWC_Railgun::ToLoading()
 	StorageInventoryComponent->Empty();
 	StateTime = .0f;
 	animationState = ERailgunState::LOADING;
+	isMoving = false;
+	OnStopMoving();
+	OnLoading();
 }
 
 void AWC_Railgun::ToAiming()
 {
 	animationState = ERailgunState::AIMING;
 	isMoving = true;
+	OnStartMoving();
+	
 }
 
 void AWC_Railgun::MovementComplete()
@@ -184,14 +190,12 @@ void AWC_Railgun::MovementComplete()
 		return;
 	}
 
-	RemoveAllWasteItems();
-
 	StateTime = 0.f;
 	animationState = ERailgunState::RESETTING;
 
 	OnShoot(GetActorTransform());
-	OnShotTriggered(GetActorTransform());
 	netSig_Shooted(GetActorLocation());
+	RemoveAllWasteItems();
 }
 
 void AWC_Railgun::ToIdle()
@@ -199,6 +203,7 @@ void AWC_Railgun::ToIdle()
 	StateTime = 0.f;
 	animationState = ERailgunState::IDLE;
 	isMoving = true;
+	OnStartMoving();
 	netSig_Finished();
 }
 
@@ -222,10 +227,6 @@ void AWC_Railgun::UpdateAimDirection(const FVector2D& direction)
 	if (this->towerMovement.start + 180 < this->towerMovement.target) this->towerMovement.start += 360;
 	if (this->towerMovement.start - 180 > this->towerMovement.target) this->towerMovement.start -= 360;
 	this->towerMovement.current = this->towerMovement.start;
-
-	OnStartMoving();
-
-	OnAimChanged();
 }
 
 void AWC_Railgun::SetAimDirectionDirect(const FVector2D & direction)
